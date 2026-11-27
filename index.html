@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yarn And Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7f1;color:#302820;font-family:'DM Sans',sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee5da}
+.logo{font:700 29px 'Playfair Display';color:#8e5945}
+nav a{margin-left:20px;text-decoration:none;color:#302820;font-size:14px}
+.hero{padding:75px 8%;display:flex;align-items:center;justify-content:space-between;gap:30px;background:#f0e5d8}
+.hero h1{font:700 58px 'Playfair Display';margin:10px 0}
+.hero p{color:#776b60;line-height:1.8;max-width:420px}
+.hero-art{background:#d8bca6;width:300px;height:270px;border-radius:100px 12px 12px 12px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 35px 'Playfair Display';color:#fff}
+.btn{background:#8e5945;color:white;padding:12px 20px;border:0;border-radius:30px;cursor:pointer;font-weight:600}
+.section{padding:55px 7%}
+.section h2{font:700 34px 'Playfair Display'}
+.toolbar{display:flex;gap:10px;margin:20px 0}
+input,select,textarea{padding:12px;border:1px solid #e5d9ca;border-radius:8px;background:white;font:inherit}
+#search{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #eee5da;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;background:#eee4d9}
+.card-info{padding:16px}
+.card h3{font:600 21px 'Playfair Display';margin:5px 0}
+.price{font-weight:700;color:#8e5945;margin:12px 0}
+.card button{width:100%}
+.empty{text-align:center;padding:40px;color:#817568;grid-column:1/-1}
+footer{background:#302820;color:white;text-align:center;padding:35px}
+.modal{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:15px;z-index:5}
+.box{background:#fffaf4;padding:25px;border-radius:15px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.box input,.box textarea{width:100%;margin:7px 0 14px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+#adminPanel{display:none}
+.admin-item{padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:700px){
+.hero{flex-direction:column;align-items:flex-start;padding:45px 7%}
+.hero h1{font-size:43px}
+.hero-art{width:100%;height:180px}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.card img{height:150px}
+header{padding:17px 5%}
+.logo{font-size:22px}
+nav a{margin-left:9px;font-size:12px}
+.section{padding:35px 5%}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">Yarn And Shop 🧶</div>
+<nav>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#" onclick="adminLogin()">Admin</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<p>WELCOME TO YARN AND SHOP</p>
+<h1>Little things.<br>Lovely finds.</h1>
+<p>Discover lovely products, explore our collection and find something special.</p>
+<a href="#shop"><button class="btn">Explore Shop →</button></a>
+</div>
+<div class="hero-art">Yarn<br>& Shop</div>
+</section>
+
+<section class="section" id="shop">
+<h2>Our Collection</h2>
+<p>Find something you'll love.</p>
+<div class="toolbar">
+<input id="search" placeholder="Search products..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="">All categories</option>
+</select>
+</div>
+<div class="grid" id="products"></div>
+</section>
+
+<section class="section" id="about">
+<h2>About Us</h2>
+<p>Welcome to Yarn And Shop! A little online shop filled with lovely finds.</p>
+<p>We currently accept Cash on Delivery.</p>
+</section>
+
+<footer>
+<h2 style="font-family:'Playfair Display'">Yarn And Shop 🧶</h2>
+<p>Thank you for visiting our little shop.</p>
+<p>© 2026 Yarn And Shop</p>
+</footer>
+
+<div class="modal" id="orderModal">
+<div class="box">
+<button class="close" onclick="closeModal('orderModal')">×</button>
+<h2>Place Your Order</h2>
+<p id="selected
